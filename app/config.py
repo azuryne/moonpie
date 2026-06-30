@@ -1,0 +1,38 @@
+from pydantic_settings import BaseSettings
+from functools import lru_cache
+
+class Settings(BaseSettings):
+
+    # Database
+    DATABASE_URL: str
+
+    # LLM 
+    LLM_PROVIDER: str 
+    OPENAI_API_KEY: str
+    LLM_MODEL: str 
+    OLLAMA_BASE_URL: str 
+    GROQ_API_KEY: str = ""
+    GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
+
+    # Memory Tuning 
+    SUMMARY_THRESHOLD: int 
+    MAX_RECENT_TOKENS: int
+    KEEP_RECENT_COUNT: int 
+
+    # Rate limit
+    RATE_LIMIT_PRM: int 
+
+    # Guardrails 
+    MAX_MESSAGE_LENGTH: int
+
+    model_config = {
+        "env_file" : ".env",
+        "env_file_encoding": "utf-8",
+        "extra": "ignore"
+    }
+
+@lru_cache()
+def get_settings() -> Settings: 
+    return Settings()
+
+settings = get_settings()
