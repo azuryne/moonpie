@@ -1,18 +1,18 @@
 """
 Graph assembly
-
 Flow: 
     START -> call_model -> should summarize ? 
                             - yes -> summarize + END
                             - no -> END
-
 Compiled with durability="exit" - checkpoint only on completion
 """
-from langgraph.graph import StateGraph, START, END
-from app.graph.state import State
-from app.graph.nodes.call_model import call_model 
-from app.graph.nodes.summarize import summarize_conversation, should_summarize 
+from langgraph.graph import END, START, StateGraph
+
 from app.database import get_checkpointer
+from app.graph.nodes.call_model import call_model
+from app.graph.nodes.summarize import should_summarize, summarize_conversation
+from app.graph.state import State
+
 
 def build_graph():
     """
@@ -22,7 +22,8 @@ def build_graph():
                                 ├─ yes → summarize → END
                                 └─ no  → END
 
-    Compiled with durability="exit" so PostgresSaver writes only one checkpoint per turn instead of per node 
+    Compiled with PostgresSaver checkpointer for
+    persistent conversation memory across sessions.
     """
     checkpointer = get_checkpointer()
 

@@ -5,8 +5,10 @@ Covers: empty input, length limit, prompt injection, valid input passthrough
 """
 
 import pytest
-from app.guardrails import validate_input, GuardrailError
+
 from app.config import settings
+from app.guardrails import GuardrailError, validate_input
+
 
 def test_rejects_empty():
     with pytest.raises(GuardrailError, match="empty"):

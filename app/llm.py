@@ -6,8 +6,9 @@ since Ollama exposes an OpenAI-compatible API.
 """
 
 import logging
-from langchain_openai import ChatOpenAI 
-from langchain_core.messages import HumanMessage, AIMessage, SystemMessage 
+
+from langchain_openai import ChatOpenAI
+
 from app.config import settings
 
 logger = logging.getLogger(__name__)

@@ -9,21 +9,21 @@ Endpoints:
     GET /                  - Serves React frontend for production
 """
 
-import json 
-import uuid 
-from pathlib import Path
+import json
+import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException 
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, FileResponse
-from fastapi.staticfiles import StaticFiles 
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
-from app.database import init_db, close_db
+from app.database import close_db, init_db
 from app.graph.builder import build_graph
-from app.schemas import ChatRequest, ThreadResponse, HistoryMessage
+from app.guardrails import GuardrailError, validate_input
 from app.middleware import RateLimitMiddleware
-from app.guardrails import validate_input, GuardrailError
+from app.schemas import ChatRequest, HistoryMessage, ThreadResponse
 
 STATIC_DIR = Path(__file__).parent.parent / "static"
 

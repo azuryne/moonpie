@@ -9,11 +9,13 @@ When message count exceeds SUMMARY_THRESHOLD:
 Old messages still exist in earlier checkpoints.
 """
 
-from langchain_core.messages import HumanMessage, RemoveMessage 
-from app.config import settings
-from app.llm import get_llm
-from app.constant import SUMMARIZE_PROMPT, SUMMARIZE_UPDATE_PROMPT
 import logging
+
+from langchain_core.messages import HumanMessage, RemoveMessage
+
+from app.config import settings
+from app.constant import SUMMARIZE_PROMPT, SUMMARIZE_UPDATE_PROMPT
+from app.llm import get_llm
 
 logger = logging.getLogger(__name__)
 

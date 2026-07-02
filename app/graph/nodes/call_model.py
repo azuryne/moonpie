@@ -9,15 +9,17 @@ Assemble optimizes context:
 Then invokes the model 
 """
 
-from app.constant import SYSTEM_PROMPT
-from langchain_core.messages import SystemMessage 
-from langchain_core.messages.utils import (
-    trim_messages, 
-    count_tokens_approximately,
-)
-from app.config import settings
-from app.llm import get_llm 
 import logging
+
+from langchain_core.messages import SystemMessage
+from langchain_core.messages.utils import (
+    count_tokens_approximately,
+    trim_messages,
+)
+
+from app.config import settings
+from app.constant import SYSTEM_PROMPT
+from app.llm import get_llm
 
 logger = logging.getLogger(__name__)
 

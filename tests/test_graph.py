@@ -3,15 +3,15 @@ Graphs test
 Covers: summarization trigger, context trimming and state schema
 """
 
-import pytest
-from langchain_core.messages import HumanMessage, AIMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.messages.utils import (
-    trim_messages,
     count_tokens_approximately,
+    trim_messages,
 )
 
-from app.graph.nodes.summarize import should_summarize
 from app.config import settings
+from app.graph.nodes.summarize import should_summarize
+
 
 def test_no_summarize_below_threshold():
     state = {"messages": [HumanMessage(content="hi")] * 5}

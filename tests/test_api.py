@@ -3,12 +3,14 @@ API tests
 
 Covers: health check, thread creation, SSE format rejection, rate limit, history endpoint
 """
-import json 
-import pytest
-import httpx
+import json
 from unittest.mock import AsyncMock, MagicMock
 
+import httpx
+import pytest
+
 from app.main import app
+
 
 @pytest.fixture(autouse=True)
 def mock_graph():
@@ -69,7 +71,7 @@ async def test_chat_stream_sse(client):
     assert res.status_code == 200 
     assert "text/event-stream" in res.headers["content-type"]
 
-    data_lines = [l for l in res.text.strip().split("\n") if l.startswith("data: ")]
+    data_lines = [line for line in res.text.strip().split("\n") if line.startswith("data: ")]
     assert len(data_lines) >= 2
 
     first = json.loads(data_lines[0].replace("data: ", ""))

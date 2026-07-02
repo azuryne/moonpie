@@ -13,6 +13,7 @@ Checks:
 from app.config import settings
 from app.constant import BLOCKED_PATTERNS
 
+
 class GuardrailError(Exception):
     """Raised when input fails validation"""
 

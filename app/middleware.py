@@ -7,13 +7,14 @@ Limits requests to /api/chat to RATE_LIMIT_RPM per minute
 For production, can replace in-memory dict with Redis to support multiple workers
 """
 
-import time 
+import time
 from collections import defaultdict
 
-from fastapi import Request, HTTPException 
+from fastapi import HTTPException, Request
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import settings
+
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
     """
