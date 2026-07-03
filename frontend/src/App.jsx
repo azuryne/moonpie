@@ -160,7 +160,7 @@ export default function App() {
           height: 100vh;
           max-width: 780px;
           margin: 0 auto;
-          background: #faf5ff;
+          background: #e2cef6;
         }
 
         .header {
@@ -430,12 +430,11 @@ export default function App() {
           <div className="logo-area">
             <div className="logo-icon">💜</div>
             <div>
-              <div className="logo-text">LLM Chat</div>
-              <div className="logo-sub">Powered by LangGraph</div>
+              <div className="logo-text">Luna</div>
+              <div className="logo-sub">Your Cozy Companion</div>
             </div>
           </div>
           <div className="header-right">
-            {summary && <span className="badge">🌿 Memory active</span>}
             <button onClick={createThread} className="new-chat-btn">+ New chat</button>
           </div>
         </div>
@@ -451,7 +450,7 @@ export default function App() {
           {messages.map((msg, i) => (
             <div key={i} className={`msg-row ${msg.role === 'user' ? 'user' : ''}`}>
               <div className={`avatar ${msg.role === 'user' ? 'user-av' : 'ai-av'}`}>
-                {msg.role === 'user' ? '🧸' : '🤖'}
+                {msg.role === 'user' ? '👩🏻‍🦰' : '🐰'}
               </div>
               <div className={`bubble ${msg.role === 'user' ? 'user-b' : 'ai-b'}`}>
                 {msg.content}

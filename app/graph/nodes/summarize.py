@@ -47,8 +47,6 @@ async def summarize_conversation(state: dict) -> dict:
     existing_summary = state.get("summary", "")
 
     old_messages = messages[:-settings.KEEP_RECENT_COUNT]
-    print("aaa: ", old_messages[-1])
-    print("bbb", type(old_messages))
     if not old_messages:
         return {}
     
@@ -72,7 +70,6 @@ async def summarize_conversation(state: dict) -> dict:
     logger.info(f"New summary: '{summary_response.content}'")
 
     delete_message = [RemoveMessage(id=m.id) for m in old_messages]
-    print("ccc", delete_message)
 
     return { 
         "summary": summary_response.content, 

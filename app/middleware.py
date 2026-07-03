@@ -37,7 +37,6 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
         
         client_ip = request.client.host if request.client else "unknown"
-        print("ddd", client_ip)
         now = time.time()
         window = 60.0
 
@@ -46,10 +45,10 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             t for t in self._requests[client_ip] if now - t < window
         ]
 
-        if len(self._requests[client_ip]) >= settings.RATE_LIMIT_PRM: 
+        if len(self._requests[client_ip]) >= settings.RATE_LIMIT_RPM: 
             raise HTTPException(
                 status_code=429, 
-                detail=f"Rate limit exceeds. Max {settings.RATE_LIMIT_PRM} requests per minute"
+                detail=f"Rate limit exceeds. Max {settings.RATE_LIMIT_RPM} requests per minute"
             )
         
         self._requests[client_ip].append(now)

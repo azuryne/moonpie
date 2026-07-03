@@ -37,10 +37,11 @@ async def call_model(state:dict) -> dict:
     """
     messages = state["messages"]
     summary = state.get("summary", "")
+    print(f"=== CALL MODEL: {len(messages)} messages, summary: '{summary[:50] if summary else 'empty'}'")
 
     context = [SystemMessage(content=SYSTEM_PROMPT)]
 
-    logger.info("SUMMAR IN call_model: ", summary)
+    logger.info(f"SUMMAR IN call_model: {summary}")
 
     if summary:
         context.append(
@@ -66,4 +67,7 @@ async def call_model(state:dict) -> dict:
     context.extend(recent)
 
     response = await model.ainvoke(context)
+    logger.info(f"Messages count: {len(messages)}")
+    logger.info(f"Summary: '{summary}'")
+    logger.info(f"Last message: '{messages[-1].content if messages else 'none'}'")
     return {"messages": [response]}

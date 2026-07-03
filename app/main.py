@@ -25,6 +25,9 @@ from app.guardrails import GuardrailError, validate_input
 from app.middleware import RateLimitMiddleware
 from app.schemas import ChatRequest, HistoryMessage, ThreadResponse
 
+import logging
+logging.basicConfig(level=logging.INFO)
+
 STATIC_DIR = Path(__file__).parent.parent / "static"
 
 @asynccontextmanager

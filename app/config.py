@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     KEEP_RECENT_COUNT: int 
 
     # Rate limit
-    RATE_LIMIT_PRM: int 
+    RATE_LIMIT_RPM: int 
 
     # Guardrails 
     MAX_MESSAGE_LENGTH: int
