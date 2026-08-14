@@ -31,3 +31,6 @@ static/
 .pytest_cache/
 .coverage
 htmlcov/
+secrets/
+data/
+.venv/

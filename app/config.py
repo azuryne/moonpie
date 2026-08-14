@@ -10,7 +10,7 @@ class Settings(BaseSettings):
 
     # LLM 
     LLM_PROVIDER: str 
-    OPENAI_API_KEY: str
+    OPENAI_API_KEY: str = ""
     LLM_MODEL: str 
     OLLAMA_BASE_URL: str 
     GROQ_API_KEY: str = ""
@@ -26,6 +26,15 @@ class Settings(BaseSettings):
 
     # Guardrails 
     MAX_MESSAGE_LENGTH: int
+
+    # RAG
+    EMBED_MODEL: str = "BAAI/bge-m3"
+    TOP_K: int = 6
+    SIMILARITY_THRESHOLD: float = 0.3
+
+    # Ingest (Google Drive)
+    GDRIVE_FOLDER_ID: str = ""
+    GDRIVE_CREDENTIALS_PATH: str = "secrets/gcp-service-account.json"
 
     model_config = {
         "env_file" : ".env",
