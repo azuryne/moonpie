@@ -10,6 +10,7 @@ from langchain_core.messages import AnyMessage
 from langgraph.graph import add_messages
 from typing_extensions import TypedDict
 
+
 class RetrievedChunk(TypedDict):
     """One chunk pulled from pgvector"""
     chunk_id: int

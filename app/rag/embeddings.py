@@ -18,9 +18,6 @@ Study Notes:
 
 from __future__ import annotations
 
-import os 
-from multiprocessing import Pool, cpu_count
-
 from sentence_transformers import SentenceTransformer
 
 DEFAULT_MODEL = "BAAI/bge-m3"
@@ -46,7 +43,7 @@ def _get_sequential_model(model_name: str, device:str ) -> SentenceTransformer:
     if _sequential_model is None: 
         print(f"[sequential] loading {model_name} on {device}...")
         _sequential_model = SentenceTransformer(model_name, device=device)
-        print(f"[sequential] model ready")
+        print("[sequential] model ready")
     return _sequential_model
 
 def embed_texts_sequential(

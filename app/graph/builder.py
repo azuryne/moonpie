@@ -10,13 +10,12 @@ from langgraph.graph import END, START, StateGraph
 
 from app.database import get_checkpointer
 from app.graph.nodes.answer_agent import answer_agent
-from app.graph.nodes.websearch_agent import websearch_agent
-from app.graph.nodes.websearch_agent import websearch_agent
 from app.graph.nodes.physics_agent import physics_agent
-from app.graph.nodes.supervisor import supervisor
-
 from app.graph.nodes.summarize import should_summarize, summarize_conversation
+from app.graph.nodes.supervisor import supervisor
+from app.graph.nodes.websearch_agent import websearch_agent
 from app.graph.state import State
+
 
 def route_from_supervisor(state: State) -> str: 
     """

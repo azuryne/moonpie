@@ -7,7 +7,9 @@ Used by the websearch agent for questions about the show itself
 """
 
 from __future__ import annotations
+
 from ddgs import DDGS
+
 
 def web_search(query: str, max_results: int = 5) -> list[dict]:
     """Search the web, returns a list of {title, snipper, url}"""

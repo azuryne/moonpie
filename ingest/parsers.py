@@ -7,10 +7,11 @@ Keeps page number so chunks can later be tracked back to a location.
 
 from __future__ import annotations
 
-import io 
+import io
 from dataclasses import dataclass
 
 from pypdf import PdfReader
+
 
 @dataclass
 class Page: 

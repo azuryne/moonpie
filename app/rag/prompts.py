@@ -5,6 +5,7 @@ from __future__ import annotations
 from app.constant import MOONPIE_PERSONA
 from app.graph.state import RetrievedChunk
 
+
 def format_chunks_for_prompt(chunks: list[RetrievedChunk]) -> str: 
     if not chunks: 
         return "No relevant sources were found in the corpus"

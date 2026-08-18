@@ -16,6 +16,7 @@ Usage:
 """
 
 from __future__ import annotations
+
 import argparse
 import asyncio
 import re
@@ -23,7 +24,7 @@ import time
 from pathlib import Path
 
 import yaml
-from sqlalchemy import delete, select, text
+from sqlalchemy import delete, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.config import settings
@@ -108,7 +109,7 @@ async def reset_tables(session: AsyncSession) -> None:
         "TRUNCATE chunks, documents, ingested_files RESTART IDENTITY CASCADE"
     ))
     await session.commit()
-    print(f"[reset] cleared chunks, documents and ingested files")
+    print("[reset] cleared chunks, documents and ingested files")
 
 # ============================================
 #           PER-DOCUMENT INGEST

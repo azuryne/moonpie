@@ -17,6 +17,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from app.database import close_db, init_db
 from app.graph.builder import build_graph
 
+
 @pytest.fixture
 async def graph():
     await init_db()

@@ -12,8 +12,8 @@ from pathlib import Path
 
 import yaml
 
-from ingest.drive_source import _build_service, list_pdf_files
 from app.config import settings
+from ingest.drive_source import _build_service, list_pdf_files
 
 OUT = Path(__file__).parent / "sources.yaml"
 

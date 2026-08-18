@@ -6,8 +6,10 @@ doesn't run in the fast unit suite
 """
 
 import pytest
+
 from app.rag import vector_store
 from app.rag.vector_store import search_chunks
+
 
 @pytest.fixture(autouse=True)
 async def reset_engine():

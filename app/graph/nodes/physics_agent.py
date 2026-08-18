@@ -7,12 +7,14 @@ Writes both answer to message and the chunks used to (to state, for citation dis
 """
 
 from __future__ import annotations
+
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 from app.graph.state import State
 from app.llm import get_llm
 from app.rag.prompts import build_physics_prompt
 from app.rag.vector_store import search_chunks
+
 
 async def physics_agent(state: State) -> dict: 
     # Find the user's question

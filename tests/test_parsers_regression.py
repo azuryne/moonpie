@@ -5,6 +5,7 @@ Regression tests for the PDF parser.
 
 from ingest.parsers import _clean_text
 
+
 def test_null_bytes_are_stripped():
     """
     REGREESSION: PDF text with null bytes crashed Postgres on insert

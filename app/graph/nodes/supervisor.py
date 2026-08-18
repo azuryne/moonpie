@@ -10,9 +10,9 @@ from __future__ import annotations
 from langchain_core.messages import SystemMessage
 from pydantic import BaseModel, Field
 
+from app.constant import SUPERVISOR_SYSTEM_PROMPT
 from app.graph.state import Route, State
 from app.llm import get_llm
-from app.constant import SUPERVISOR_SYSTEM_PROMPT
 
 MAX_HOPS = 4    # safety: never route more than this many times per term 
 VALID_ROUTES = {"physics", "websearch", "answer", "finish"}

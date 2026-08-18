@@ -1,8 +1,10 @@
 """Unit test for Physics agent (LLM + search mocked)"""
 
-from unittest.mock import AsyncMock, Mock, patch
+from unittest.mock import Mock, patch
+
 import pytest
 from langchain_core.messages import HumanMessage
+
 from app.graph.nodes.physics_agent import physics_agent
 
 MOCK_CHUNKS = [

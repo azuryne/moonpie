@@ -1,8 +1,11 @@
 """Unit tests for the supervisor's routing logic"""
 
 from unittest.mock import Mock, patch
+
 from langchain_core.messages import HumanMessage
+
 from app.graph.nodes.supervisor import supervisor
+
 
 def _mock_llm(response_text: str):
     """Build a mock LLM whose .invoke() return a message with given content"""
