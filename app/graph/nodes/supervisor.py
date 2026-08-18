@@ -15,6 +15,8 @@ from app.llm import get_llm
 from app.constant import SUPERVISOR_SYSTEM_PROMPT
 
 MAX_HOPS = 4    # safety: never route more than this many times per term 
+VALID_ROUTES = {"physics", "websearch", "answer", "finish"}
+
 
 class RouteDecision(BaseModel): 
     """The supervisor's structured routing decision"""
@@ -45,15 +47,18 @@ def supervisor(state: State) -> dict:
         return {"next_agent": "finish", "agent_hops": hops}
 
     llm = get_llm(streaming=False)
-    router = llm.with_structured_output(RouteDecision)
+    instruction = (
+        SUPERVISOR_SYSTEM_PROMPT
+        + "\n\nReply with EXACTLY ONE word — one of: "
+        "physics, websearch, answer, finish. No punctuation, no explanation."
+    )
+    messages = [SystemMessage(content=instruction)] + state["messages"]
 
-    # Build the context the supervisor reasons over
-    messages = [SystemMessage(content=SUPERVISOR_SYSTEM_PROMPT)] + state["messages"]
+    raw = llm.invoke(messages).content.strip().lower()
+    print(f"[supervisor DEBUG] raw response: '{raw}'") 
 
-    decision: RouteDecision = router.invoke(messages)
+    # Match the first valid route found in the reply; default to answer.
+    next_agent = next((r for r in VALID_ROUTES if r in raw), "answer")
 
-    return {
-        "next_agent": decision.next,
-        "agent_hops": hops + 1,
-    }
+    return {"next_agent": next_agent, "agent_hops": hops + 1}
 

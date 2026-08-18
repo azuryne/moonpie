@@ -21,6 +21,8 @@ dependencies = [
     "google-auth>=2.30.0",
     "pyyaml>=6.0",
     "httpx>=0.27.0",
+    "ddgs>=9.15.0",
+    "pytest-asyncio>=1.4.0",
 ]
 
 [project.optional-dependencies]
@@ -41,7 +43,11 @@ torchvision = { index = "pytorch-cpu" }
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
 testpaths = ["tests"]
+markers = [
+    "integration: tests that hit real services. Slow, run manually.",
+]
 
 [dependency-groups]
 dev = [

@@ -70,3 +70,13 @@ async def search_chunks(
         similarity = 1.0 - float(row.distance)
         if similarity < similarity_threshold:
             continue
+        results.append({
+            "chunk_id": row.id, 
+            "content": row.content, 
+            "title": row.title, 
+            "source_id": row.source_id,
+            "topic": row.topic, 
+            "page_number": row.page_number, 
+            "similarity": round(similarity, 3),
+        })
+    return results

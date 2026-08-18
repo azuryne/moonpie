@@ -27,4 +27,5 @@ class State(TypedDict):
     summary: str
     retrieved_chunks: list[RetrievedChunk]
     web_results: list[dict]
+    next_agent: str
     agent_hops: int      # loop guard (prevent infinite looping)

@@ -9,6 +9,7 @@ logger =logging.getLogger(__name__)
 
 pool: AsyncConnectionPool | None = None
 checkpointer: AsyncPostgresSaver | None = None
+checkpointer: AsyncPostgresSaver | None = None
 
 async def init_db():
     """
