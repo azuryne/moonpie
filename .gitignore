@@ -6,7 +6,6 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 dist/
-uv.lock
 
 # Node
 frontend/node_modules/
