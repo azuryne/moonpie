@@ -27,4 +27,15 @@ jobs:
         run: uv run ruff check .
 
       - name: Run unit tests
+        env: 
+          LLM_PROVIDER: "groq"
+          LLM_MODEL: "openai/gpt-oss-20b"
+          SUMMARY_THRESHOLD: "10"
+          MAX_RECENT_TOKENS: "6000"
+          KEEP_RECENT_COUNT: "15"
+          RATE_LIMIT_RPM: "15"
+          MAX_MESSAGE_LENGTH: "4000"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: uv run python -m pytest -m "not integration" -v
+
