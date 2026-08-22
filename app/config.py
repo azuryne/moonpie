@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     LLM_PROVIDER: str 
     OPENAI_API_KEY: str = ""
     LLM_MODEL: str 
-    OLLAMA_BASE_URL: str 
+    OLLAMA_BASE_URL: str  = "http://localhost:11434/v1"
     GROQ_API_KEY: str = ""
     GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
 
